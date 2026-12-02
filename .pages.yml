@@ -1,0 +1,39 @@
+# Pages CMS configuration (https://pagescms.org). Gives you a writing dashboard.
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/articles
+    filename: "{primary}.md"
+    exclude: [articles.11tydata.js]
+    view:
+      fields: [title, date, category, draft, featured]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Subtitle / short description, type: text, required: true }
+      - { name: cover, label: Cover image, type: image }
+      - { name: coverAlt, label: Cover image description (for screen readers), type: string }
+      - { name: author, label: Author, type: string, required: true }
+      - { name: date, label: Publication date, type: date, required: true }
+      - { name: category, label: Category, type: select, required: true, options: { values: [Physics, Astronomy, Mathematics, Biology, Neuroscience, Chemistry, Earth Science, Technology, Philosophy] } }
+      - { name: format, label: Format, type: select, options: { values: [Explained, Deep Dive, Perspective, Research Watch, Interview, Visual Science] } }
+      - { name: topics, label: Tags, type: string, list: true }
+      - { name: readingTime, label: Reading time (minutes), type: number, required: true }
+      - { name: featured, label: Feature on homepage, type: boolean }
+      - { name: draft, label: Draft (hidden from the site), type: boolean }
+      - { name: sample, label: Sample content (shows a demo banner), type: boolean }
+      - name: references
+        label: References and research links
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Citation, type: string }
+          - { name: url, label: Link, type: string }
+          - { name: doi, label: DOI (optional), type: string }
+      - { name: body, label: Article, type: rich-text }
