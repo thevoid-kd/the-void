@@ -34,6 +34,6 @@ content:
         list: true
         fields:
           - { name: text, label: Citation, type: string }
-          - { name: url, label: Link, type: string }
+          - { name: https://github.com/thevoid-kd/the-void, label: Link, type: string }
           - { name: doi, label: DOI (optional), type: string }
       - { name: body, label: Article, type: rich-text }
