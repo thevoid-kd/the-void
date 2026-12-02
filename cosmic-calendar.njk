@@ -1,0 +1,32 @@
+---
+title: The Cosmic Calendar
+description: 13.8 billion years compressed into one year. Explore the history of the universe on a true time scale.
+script: cosmic.js
+---
+<script type="application/json" id="ev">{{ cosmic | dump | safe }}</script>
+<div class="cc">
+<section class="hero" id="top"><canvas id="gx" aria-hidden="true"></canvas>
+<div class="w"><p class="mono">The Void / Cosmic Calendar</p><h1>THE COSMIC CALENDAR</h1><p class="gold">13.8 BILLION YEARS. ONE YEAR. EVERYTHING.</p>
+<p class="q">Every star, every planet, every ocean, every living thing, every civilization, compressed into a single cosmic year.</p>
+<div class="hclock"><svg class="dial" id="hd" viewBox="0 0 200 200" role="img" aria-label="A circular year dial with the hand at the end of December"></svg>
+<p class="mono">Reference: universe age 13.8 billion years (Planck 2018 gives 13.787 ± 0.020). The year ends today, {{ cosmic.refDate }}, at December 31, 24:00. 1 cosmic second is about 437 years.</p></div>
+<div class="row"><a class="btn p" href="#calendar">Enter the calendar</a></div><p class="mono">We are the universe observing itself.</p></div></section>
+<section id="calendar"><div class="w"><div id="ins" class="ins">
+<div class="idial"><svg class="dial" id="dl" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+<div class="rd" aria-live="polite"><p class="mono" id="era"></p><p class="big" id="cd"></p><p class="mono" id="ag"></p></div></div>
+<div class="ctl2"><label class="mono" for="sl">Time travel slider (covers the visible window)</label><input id="sl" type="range">
+<div id="tk" class="tk" role="group" aria-label="Event markers in the visible window"></div><p class="mono" id="wl"></p>
+<div class="row"><button class="btn" id="pv">&larr; Previous event</button><button class="btn p" id="pl">Play</button><button class="btn" id="nx">Next event &rarr;</button>
+<label class="mono">Speed <select id="sp"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label class="mono">Zoom <select id="zm"></select></label></div>
+<p class="mono">Scale: time is linear. The dial and dates use one true scale, so months are equal in length and human history is a sliver at the very end. Zoom to see it.</p></div>
+<div id="det" class="det" tabindex="-1"></div></div></section>
+<section class="alt"><div class="w tools">
+<div><h2>Date converter</h2><label class="mono" for="cy">Years ago (for example 4.5e9 or 66000000)</label><div class="row"><input id="cy" type="text" inputmode="decimal" value="4.54e9"><button class="btn" id="cb">Convert</button></div><dl id="co"></dl></div>
+<div><h2>Compare two events</h2><label class="mono" for="ca">First</label><select id="ca"></select><label class="mono" for="cb2">Second</label><select id="cb2"></select><dl id="cp"></dl>
+<h2 style="margin-top:2rem">Discover</h2><button class="btn p" id="ds">Discover something</button></div></div></section>
+<section><div class="w"><h2>All events</h2><label class="mono" for="q" style="display:block;margin-top:1rem">Search</label><input id="q" type="search"><div class="chips" id="chips" role="group" aria-label="Filter by topic"></div><p class="mono" id="cnt" role="status"></p><ul class="el" id="lst"></ul></div></section>
+<section class="alt"><div class="w"><h2>Twelve months</h2><p class="mono">Each month is the same fraction of cosmic time. Events are placed by the same formula everywhere. Months without events here are not empty; the database is still small.</p><div id="months"></div></div></section>
+<section id="now"><div class="w"><h2>AND HERE WE ARE.</h2><p class="mono">Reference date: {{ cosmic.refDate }}. Age used: 13.8 billion years.</p><ul class="el" id="nw"></ul>
+<p class="q" style="margin-top:2rem">Everything you know, everything you love, every question ever asked, happened in the final moments of a universe that has been evolving for billions of years.</p></div></section>
+</div>

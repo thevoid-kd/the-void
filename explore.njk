@@ -1,0 +1,7 @@
+---
+title: Explore
+description: Start with a question and follow it through the journal.
+---
+<section class="dk"><div class="w"><p class="mono">Sector / Explore</p><h1>Start with a question.</h1>
+<div class="ds" style="margin-top:2.5rem">{% for d in disciplines %}<a href="{{ '/journal/' | url }}?cat={{ d.n | urlencode }}"><span>{{ d.n }}</span><span class="mono">{{ d.q }}</span></a>{% endfor %}</div>
+<p class="mono" style="margin-top:1.5rem">Each discipline opens the journal filtered to that category.</p></div></section>

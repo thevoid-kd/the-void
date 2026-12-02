@@ -1,0 +1,19 @@
+---
+layout: base.njk
+env: light
+ogType: article
+---
+<div class="rp" aria-hidden="true"><i></i><span class="mono">0%</span></div>
+<article class="art"><div class="w">
+<p class="mono">{{ format or 'Article' }} / {{ category }}</p>
+<h1>{{ title }}</h1>
+<p class="sub">{{ description }}</p>
+<p class="mono">By {{ author }}. Published <time datetime="{{ page.date | isoDate }}">{{ page.date | dateFmt }}</time>. {{ readingTime or (content | readMins) }} min read.</p>
+{% if sample %}<p class="note"><span class="demo">SAMPLE</span>Demonstration content. Not real reporting. Delete or replace before launch.</p>{% endif %}
+{% if cover %}<figure><img src="{{ cover | url }}" alt="{{ coverAlt }}" width="1200" height="675" decoding="async"></figure>{% endif %}
+<div class="body">{{ content | safe }}</div>
+{% if references and references.length %}<h2>References</h2><ol class="refs">{% for r in references %}<li>{{ r.text }}{% if r.url %} <a href="{{ r.url }}" rel="noopener">Link</a>{% endif %}{% if r.doi %} <a href="https://doi.org/{{ r.doi }}" rel="noopener">DOI: {{ r.doi }}</a>{% endif %}</li>{% endfor %}</ol>{% endif %}
+{% if topics %}<p class="mono">Tags: {{ topics | join(', ') }}</p>{% endif %}
+<div class="row"><button class="btn" id="sh" data-title="{{ title }}">Share this article</button><span class="mono" id="shs" role="status"></span></div>
+<h2>Related</h2><div class="list">{% for a in collections.published | related(page, category) %}{% include "row.njk" %}{% endfor %}</div>
+</div></article>

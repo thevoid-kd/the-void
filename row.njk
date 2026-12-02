@@ -1,0 +1,5 @@
+<article class="ra" data-cat="{{ a.data.category }}" data-s="{{ (a.data.title ~ ' ' ~ a.data.description ~ ' ' ~ a.data.category ~ ' ' ~ a.data.format ~ ' ' ~ (a.data.topics | join(' ')) ~ ' ' ~ a.data.author) | lower }}">
+<div class="mono">{{ a.data.format or a.data.category }}<br><time datetime="{{ a.date | isoDate }}">{{ a.date | dateFmt }}</time></div>
+<div><h3><a href="{{ a.url | url }}">{{ a.data.title }}</a></h3><p>{{ a.data.description }}</p><p class="mono">{{ a.data.category }} / {{ a.data.author }}{% if a.data.sample %} <span class="demo">SAMPLE</span>{% endif %}</p></div>
+<div class="mono">{{ a.data.readingTime }} min</div>
+</article>

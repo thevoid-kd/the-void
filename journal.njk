@@ -1,0 +1,11 @@
+---
+title: Journal
+env: light
+description: Articles, explainers, essays, interviews and research stories.
+---
+<section><div class="w"><p class="mono">Sector / Journal archive</p><h1>Everything we publish.</h1>
+<label for="search" class="mono" style="display:block;margin-top:1.5rem">Search titles, tags, authors and categories</label><input id="search" type="search">
+<div class="chips" role="group" aria-label="Filter by category"><button class="chip" aria-pressed="true">All</button>{% for d in disciplines %}<button class="chip" aria-pressed="false">{{ d.n }}</button>{% endfor %}</div>
+<p class="mono" id="cnt" role="status"></p>
+<div class="list" id="lst">{% for a in collections.published %}{% include "row.njk" %}{% endfor %}</div>
+<p id="none" hidden>No articles match. Clear the search or choose another category.</p></div></section>

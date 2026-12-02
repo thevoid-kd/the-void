@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ env or 'dark' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{% if cover %}<meta property="og:image" content="{{ site.url }}{{ cover | url }}">{% endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if cover else 'summary' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+<script>try{var t=localStorage.getItem('void-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="{{ '/' | url }}" aria-label="THE VOID, home">THE VOID<span class="o" aria-hidden="true"></span></a>
+<nav id="nv" aria-label="Main">
+{% set items = [['/','Home'],['/journal/','Journal'],['/explore/','Explore'],['/lab/','Lab'],['/cosmic-calendar/','Calendar'],['/about/','About'],['/contact/','Contact']] %}
+{% for i in items %}<a href="{{ i[0] | url }}"{% if page.url == i[0] or (i[0] == '/journal/' and ogType == 'article') %} aria-current="page"{% endif %}>{{ i[1] }}</a>{% endfor %}
+</nav>
+<a class="ib" href="{{ '/journal/' | url }}#search" aria-label="Search the journal">&#9906;</a>
+<button class="ib" id="th" aria-label="Switch between dark and light theme">&#9681;</button>
+<button class="ib" id="bg" aria-label="Menu" aria-expanded="false">&#9776;</button>
+</header>
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+<footer><div class="w">
+<div><div class="logo">THE VOID</div><p class="mono">An independent space for science, ideas and discovery.</p><p class="mono">&copy; {{ site.title }}. Sample articles are demonstration content.</p></div>
+<div><b>Sections</b><ul>{% for i in items %}<li><a href="{{ i[0] | url }}">{{ i[1] }}</a></li>{% endfor %}</ul></div>
+<div><b>Elsewhere</b><ul>{% for s in site.social %}<li><a href="{{ s[1] }}" rel="me">{{ s[0] }}</a></li>{% else %}<li class="mono">Add social links in src/_data/site.json</li>{% endfor %}<li><a href="{{ '/about/' | url }}#privacy">Privacy and editorial policy</a></li></ul></div>
+</div></footer>
+<script src="{{ '/assets/js/site.js' | url }}" defer></script>
+{% if script %}<script src="{{ ('/assets/js/' + script) | url }}" defer></script>{% endif %}
+</body>
+</html>

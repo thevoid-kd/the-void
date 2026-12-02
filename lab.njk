@@ -1,0 +1,12 @@
+---
+title: Lab
+description: Interactive scientific simulations.
+script: lab.js
+---
+<section class="dk"><div class="w"><p class="mono">Sector / Lab / Orbital mechanics</p><h1>Launch a planet.</h1>
+<div class="labgrid" style="margin-top:2rem"><canvas id="sim" width="640" height="640" role="img" aria-label="Simulation of a planet orbiting a Sun under Newtonian gravity"></canvas>
+<div class="ctl"><label>Launch speed: <b id="vl"></b><input id="v" type="range" min=".3" max="1.45" step=".01" value=".8"></label>
+<label>Time rate: <b id="tl"></b><input id="ts" type="range" min=".1" max="2" step=".1" value=".5"></label>
+<div class="row"><button class="btn" id="pz">Pause</button><button class="btn" id="rs">Restart</button></div>
+<dl><dt>Time</dt><dd id="o1"></dd><dt>Distance</dt><dd id="o2"></dd><dt>Speed</dt><dd id="o3"></dd><dt>Semi-major axis</dt><dd id="o4"></dd><dt>Eccentricity</dt><dd id="o5"></dd><dt>Period</dt><dd id="o6"></dd><dt>Status</dt><dd id="o7"></dd></dl>
+<p class="mono">Model: two bodies, Newtonian gravity, planet mass negligible, motion in a plane, one solar mass at the centre, leapfrog integration. Units: AU, years, km/s. Circular speed at 1 AU is about 29.8 km/s; at or above the square root of 2 times that, the planet escapes. Dashed ring: 1 AU.</p></div></div></div></section>

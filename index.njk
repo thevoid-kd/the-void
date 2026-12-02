@@ -1,0 +1,24 @@
+---
+description: An independent space for science, ideas and discovery.
+---
+{% set feat = collections.featured[0] or collections.published[0] %}
+<section class="hero dk" id="hero"><canvas aria-hidden="true"></canvas>
+<svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".3"><ellipse cx="200" cy="200" rx="190" ry="70"/><ellipse cx="200" cy="200" rx="150" ry="150"/><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(60 200 200)"/></g></svg>
+<div class="hud" aria-hidden="true"><span>Observatory / entrance</span><span id="hx">pointer x 0.00 y 0.00</span></div>
+<div class="w"><h1>The universe is not empty.<i>It is full of questions.</i></h1>
+<p>An independent space for exploring science, ideas, discovery and everything that makes us question the world around us.</p>
+<div class="row"><a class="btn p" href="{{ '/journal/' | url }}">Explore the journal</a><a class="btn" href="{{ '/lab/' | url }}">Enter the void</a></div>
+<p class="mono" style="max-width:60ch;margin-top:1.5rem">Move your pointer across the stars: they bend around it, as light bends around mass. The effect is exaggerated.</p></div></section>
+{% if feat %}<section class="dk" style="background:var(--bg2)"><div class="w feat">
+{% if feat.data.cover %}<img class="fi" src="{{ feat.data.cover | url }}" alt="{{ feat.data.coverAlt }}" width="1200" height="675">{% else %}<div class="fi">{% include "orbit.njk" %}</div>{% endif %}
+<div><p class="mono">Featured / {{ feat.data.category }}</p><h2>{{ feat.data.title }}</h2><p class="lead">{{ feat.data.description }}</p>
+<p class="mono">{{ feat.data.author }}. {{ feat.date | dateFmt }}. {{ feat.data.readingTime }} min{% if feat.data.sample %} <span class="demo">SAMPLE</span>{% endif %}</p>
+<a class="btn p" href="{{ feat.url | url }}">Read the article</a></div></div></section>{% endif %}
+<section><div class="w"><p class="mono">Sector / Disciplines</p><h2>Nine ways into the same question</h2>
+<div class="ds" style="margin-top:2rem">{% for d in disciplines %}<a href="{{ '/journal/' | url }}?cat={{ d.n | urlencode }}"><span>{{ d.n }}</span><span class="mono">{{ d.q }}</span></a>{% endfor %}</div></div></section>
+<section style="background:var(--bg2)"><div class="w"><p class="mono">Sector / Journal</p><h2>Latest from the journal</h2>
+<div class="list" style="margin-top:1.5rem">{% for a in collections.published | head(5) %}{% include "row.njk" %}{% endfor %}</div><p><a href="{{ '/journal/' | url }}">Browse the full archive</a></p></div></section>
+<section class="dk"><div class="w labgrid"><div><p class="mono">Sector / Lab</p><h2>Run the experiment yourself.</h2><p class="lead">Launch a planet around a Sun and watch Newtonian gravity decide the shape of its path.</p><a class="btn p" href="{{ '/lab/' | url }}">Open orbital mechanics</a></div>
+<div><p class="mono">Not built yet</p><div class="soon"><span class="tag">Gravity playground</span><span class="tag">Wave interference</span><span class="tag">Double slit</span><span class="tag">Gravitational lensing</span></div></div></div></section>
+<section class="dk" style="background:var(--bg2)"><div class="w"><h2>Curiosity deserves a place in your inbox.</h2><p class="lead">Thoughtful science, interesting discoveries and ideas worth exploring.</p>
+<form id="nf" novalidate><label for="em" class="mono">Email address</label><div class="row"><input id="em" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn p" type="submit">Preview signup</button></div><p id="st" role="status" class="mono"></p></form></div></section>
